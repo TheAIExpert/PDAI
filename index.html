@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pDAI — THE SAGA // Zero, Glory, the 99% Crash & the Climb Back</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#06050d;--panel:rgba(18,14,38,0.66);
+    --magenta:#ff2bd6;--cyan:#00e9ff;--violet:#8b5cff;--lime:#c6ff3d;
+    --gold:#ffd23d;--danger:#ff4060;--haze:#b7b2e0;--white:#f6f3ff;
+    --line:rgba(139,92,255,0.22);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--void);color:var(--white);font-family:'Inter',sans-serif;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  .field{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+  .blob{position:absolute;border-radius:50%;filter:blur(95px);opacity:.52;mix-blend-mode:screen;animation:drift 20s ease-in-out infinite}
+  .blob.b1{width:48vw;height:48vw;left:-12vw;top:-14vw;background:var(--magenta)}
+  .blob.b2{width:44vw;height:44vw;right:-10vw;top:6vw;background:var(--cyan);animation-delay:-5s}
+  .blob.b3{width:52vw;height:52vw;left:16vw;bottom:-24vw;background:var(--violet);animation-delay:-11s}
+  @keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(6vw,4vh) scale(1.14)}66%{transform:translate(-5vw,-3vh) scale(.9)}}
+  .scan{position:fixed;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,0) 0 2px,rgba(0,233,255,.025) 2px 3px);mask-image:radial-gradient(ellipse at 50% 10%,#000 40%,transparent 90%)}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:linear-gradient(180deg,rgba(6,5,13,.94),rgba(6,5,13,.55));border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{font-family:'Chakra Petch';font-weight:700;font-size:1.2rem;letter-spacing:.5px;color:#fff;text-decoration:none}
+  .brand b{color:var(--magenta);text-shadow:0 0 10px var(--magenta)}
+  .nav-links{display:flex;gap:24px}
+  .nav-links a{color:var(--haze);text-decoration:none;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;transition:.2s}
+  .nav-links a:hover{color:var(--cyan);text-shadow:0 0 8px var(--cyan)}
+  .live-pill{display:flex;align-items:center;gap:8px;font-family:'Space Mono';font-size:.7rem;padding:7px 13px;border:1px solid rgba(198,255,61,.4);border-radius:999px;color:var(--lime);background:rgba(198,255,61,.05)}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px var(--lime);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+  header{padding:64px 0 40px;text-align:center;position:relative}
+  .eyebrow{font-family:'Space Mono';font-size:.72rem;letter-spacing:.4em;text-transform:uppercase;color:var(--cyan);margin-bottom:20px;text-shadow:0 0 12px rgba(0,233,255,.6)}
+  .glitch{font-family:'Chakra Petch';font-weight:700;font-size:clamp(3.6rem,15vw,9.5rem);line-height:.9;letter-spacing:.02em;color:#fff;position:relative;display:inline-block;text-shadow:0 0 7px #fff,0 0 20px var(--magenta),0 0 46px var(--magenta),0 0 90px rgba(255,43,214,.5);animation:flicker 7s infinite}
+  .glitch::before,.glitch::after{content:"pDAI";position:absolute;inset:0;background:var(--void)}
+  .glitch::before{left:2px;text-shadow:-2px 0 var(--cyan);animation:gl1 2.6s infinite linear alternate-reverse;clip-path:inset(0 0 60% 0)}
+  .glitch::after{left:-2px;text-shadow:-2px 0 var(--gold);animation:gl2 1.9s infinite linear alternate-reverse;clip-path:inset(55% 0 0 0)}
+  @keyframes gl1{0%{transform:translate(0,0)}20%{transform:translate(-3px,1px)}40%{transform:translate(2px,-1px)}60%,100%{transform:translate(0,0)}}
+  @keyframes gl2{0%{transform:translate(0,0)}25%{transform:translate(3px,1px)}50%{transform:translate(-2px,0)}75%,100%{transform:translate(0,0)}}
+  @keyframes flicker{0%,19%,21%,23%,25%,54%,56%,100%{opacity:1}20%,24%,55%{opacity:.5}22%{opacity:.82}}
+  .tagline{margin:20px auto 2px;max-width:720px;font-size:1.18rem;color:var(--white);font-weight:500}
+  .tagline b{color:var(--gold);text-shadow:0 0 14px rgba(255,210,61,.4)}
+  .sub{font-family:'Space Mono';font-size:.76rem;color:rgba(183,178,224,.7);letter-spacing:.04em;margin-top:8px}
+  .pricerow{margin-top:26px;display:flex;gap:30px;justify-content:center;flex-wrap:wrap;font-family:'Space Mono'}
+  .pricerow div{font-size:.72rem;color:var(--haze);letter-spacing:.08em}
+  .pricerow b{display:block;font-family:'Chakra Petch';font-size:1.5rem;margin-top:2px}
+  .pn b{color:var(--lime);text-shadow:0 0 12px rgba(198,255,61,.4)}
+  .pa b{color:var(--magenta);text-shadow:0 0 12px rgba(255,43,214,.4)}
+  .pc b{color:var(--danger);text-shadow:0 0 12px rgba(255,64,96,.4)}
+
+  /* CHART */
+  .chartwrap{margin:50px auto 0;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px 18px 16px;backdrop-filter:blur(8px);box-shadow:0 0 50px rgba(139,92,255,.12)}
+  .chart-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:6px;padding:0 6px}
+  .chart-head h3{font-family:'Chakra Petch';font-weight:700;font-size:1.05rem;color:#fff;letter-spacing:.02em}
+  .chart-head span{font-family:'Space Mono';font-size:.64rem;color:var(--haze)}
+  .chart-svg{width:100%;height:auto;display:block;touch-action:manipulation}
+  .pin{cursor:pointer}
+  .pin circle{transition:r .15s,filter .15s}
+  .pin:hover circle,.pin.active circle{r:13;filter:brightness(1.3)}
+  .pin text{font-family:'Space Mono';font-size:13px;font-weight:700;fill:#06050d;pointer-events:none}
+  .tip{margin:8px 6px 2px;min-height:46px;font-family:'Space Mono';font-size:.78rem;color:var(--white);background:rgba(0,233,255,.06);border:1px solid rgba(0,233,255,.22);border-radius:10px;padding:11px 14px;transition:.2s}
+  .tip b{color:var(--cyan)}
+  .tip .tt{font-family:'Space Mono';font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:999px;margin-right:8px}
+
+  /* tag system */
+  .tt.doc{color:var(--lime);border:1px solid rgba(198,255,61,.5);background:rgba(198,255,61,.07)}
+  .tt.rep{color:var(--cyan);border:1px solid rgba(0,233,255,.5);background:rgba(0,233,255,.06)}
+  .tt.claim{color:var(--violet);border:1px solid rgba(139,92,255,.55);background:rgba(139,92,255,.08)}
+  .tt.theory{color:var(--danger);border:1px solid rgba(255,64,96,.5);background:rgba(255,64,96,.06)}
+
+  section{padding:58px 0;border-top:1px solid rgba(139,92,255,.1)}
+  .label{font-family:'Space Mono';font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--magenta);margin-bottom:14px}
+  h2{font-family:'Chakra Petch';font-weight:700;font-size:clamp(1.8rem,4.4vw,2.8rem);line-height:1.04;margin-bottom:18px;letter-spacing:.01em}
+  h2 em{font-style:normal;color:var(--cyan);text-shadow:0 0 18px rgba(0,233,255,.4)}
+  h2 .r{color:var(--danger);text-shadow:0 0 18px rgba(255,64,96,.4)}
+  .lede{font-size:1.06rem;color:var(--white);max-width:800px}
+
+  .legendbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 6px}
+  .legendbar .tt{font-family:'Space Mono';font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+
+  /* dispatches */
+  .saga{margin-top:26px;position:relative;padding-left:30px}
+  .saga::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--violet),var(--magenta),var(--danger),var(--lime),var(--gold))}
+  .disp{position:relative;padding:0 0 28px 22px;scroll-margin-top:80px}
+  .disp::before{content:"";position:absolute;left:-30px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--void);border:2px solid var(--violet);box-shadow:0 0 12px var(--violet)}
+  .disp.doc::before{border-color:var(--lime);box-shadow:0 0 14px var(--lime)}
+  .disp.rep::before{border-color:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+  .disp.theory::before{border-color:var(--danger);box-shadow:0 0 12px var(--danger)}
+  .disp.flash{animation:flash 1.4s ease}
+  @keyframes flash{0%,100%{background:transparent}30%{background:rgba(0,233,255,.1)}}
+  .disp .num{font-family:'Chakra Petch';font-weight:700;font-size:.8rem;color:var(--gold);letter-spacing:.1em}
+  .disp .date{font-family:'Space Mono';font-size:.72rem;color:var(--cyan);letter-spacing:.05em;margin-left:8px}
+  .disp h3{font-family:'Chakra Petch';font-weight:600;font-size:1.18rem;margin:5px 0 7px;color:#fff;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  .disp .tt{font-family:'Space Mono';font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:999px;font-weight:400}
+  .disp p{color:var(--haze);font-size:.95rem;max-width:720px}
+  .disp p b{color:#fff}
+
+  .disc{background:rgba(255,64,96,.06);border:1px solid rgba(255,64,96,.26);border-radius:16px;padding:22px 26px;margin-top:30px}
+  .disc h4{font-family:'Chakra Petch';color:var(--danger);font-size:1rem;margin-bottom:8px;letter-spacing:.03em}
+  .disc p{font-size:.85rem;color:var(--haze)}
+
+  .summit-cta{text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(255,210,61,.13),transparent 70%);border:1px solid rgba(255,210,61,.28);border-radius:24px;padding:50px 28px}
+  .summit-cta .big{font-family:'Chakra Petch';font-weight:700;font-size:clamp(1.9rem,5.4vw,3.2rem);line-height:1.06;color:#fff}
+  .summit-cta .big b{color:var(--gold);text-shadow:0 0 22px rgba(255,210,61,.5)}
+  .summit-cta p{color:var(--haze);max-width:640px;margin:16px auto 0;font-size:1rem}
+  .rally{margin-top:24px;font-family:'Chakra Petch';font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:1rem;color:var(--lime);text-shadow:0 0 16px rgba(198,255,61,.5)}
+
+  footer{padding:48px 0 70px;text-align:center;border-top:1px solid var(--line)}
+  footer .fmark{font-family:'Chakra Petch';font-weight:700;font-size:1.3rem}
+  footer .fmark b{color:var(--magenta);text-shadow:0 0 12px var(--magenta)}
+  footer p{font-family:'Space Mono';font-size:.7rem;color:rgba(183,178,224,.55);margin-top:12px}
+  .srcs{font-family:'Space Mono';font-size:.64rem;color:rgba(183,178,224,.4);max-width:760px;margin:16px auto 0;line-height:1.8}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:820px){
+    .nav-links{display:none}
+    .pricerow{gap:20px}
+    .pin text{font-size:15px}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}.reveal{opacity:1;transform:none}.glitch::before,.glitch::after{display:none}}
+</style>
+</head>
+<body>
+<div class="field" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="scan" aria-hidden="true"></div>
+
+<nav>
+  <div class="wrap nav-in">
+    <a href="#top" class="brand">p<b>DAI</b>·SAGA</a>
+    <div class="nav-links">
+      <a href="#chart">The chart</a>
+      <a href="#saga">The saga</a>
+      <a href="#summit">The summit</a>
+    </div>
+    <div class="live-pill"><span class="dot"></span>$0.00196</div>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap">
+    <div class="eyebrow">DAI on PulseChain · the wildest stablecoin story in crypto</div>
+    <div class="glitch" data-text="pDAI">pDAI</div>
+    <p class="tagline">Born worth <b>nothing</b>. Mooned to 3 cents. Got <b>spell-cast into a 99% crash</b>. Survived exploits, a courtroom, and a war of tweets — and the believers are still climbing toward <b>$1</b>.</p>
+    <p class="sub">Contract <code style="font-family:'Space Mono';color:var(--cyan)">0x6B17…1d0F</code> — the real DAI address, copied the instant PulseChain forked Ethereum.</p>
+    <div class="pricerow">
+      <div class="pn">Live price<b>$0.00196</b></div>
+      <div class="pa">All-time high<b>$0.0337</b></div>
+      <div class="pc">Crash from peak<b>≈ −94%</b></div>
+    </div>
+  </div>
+</header>
+
+<section id="chart" style="border-top:none;padding-top:14px">
+  <div class="wrap">
+    <div class="chartwrap reveal">
+      <div class="chart-head">
+        <h3>The journey — tap a number to read the moment</h3>
+        <span>schematic · shape illustrative, timing approximate, not tick-accurate</span>
+      </div>
+      <svg class="chart-svg" viewBox="0 0 1000 380" role="img" aria-label="Stylized pDAI price journey with event markers">
+        <defs>
+          <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#8b5cff"/><stop offset="0.4" stop-color="#ff2bd6"/>
+            <stop offset="0.55" stop-color="#ff4060"/><stop offset="1" stop-color="#c6ff3d"/>
+          </linearGradient>
+          <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="rgba(255,43,214,.28)"/><stop offset="1" stop-color="rgba(255,43,214,0)"/>
+          </linearGradient>
+        </defs>
+        <!-- baseline grid -->
+        <line x1="30" y1="350" x2="980" y2="350" stroke="rgba(139,92,255,.25)" stroke-width="1"/>
+        <text x="30" y="368" fill="rgba(183,178,224,.5)" font-family="Space Mono" font-size="11">2023 · genesis</text>
+        <text x="900" y="368" fill="rgba(183,178,224,.5)" font-family="Space Mono" font-size="11">2026 · now</text>
+        <!-- area + line -->
+        <path d="M30,346 L150,338 L250,322 L340,250 L400,150 L440,70 L470,330 L540,338 L620,332 L700,335 L735,205 L755,335 L840,336 L920,330 L970,322 L970,350 L30,350 Z" fill="url(#fill)"/>
+        <path d="M30,346 L150,338 L250,322 L340,250 L400,150 L440,70 L470,330 L540,338 L620,332 L700,335 L735,205 L755,335 L840,336 L920,330 L970,322" fill="none" stroke="url(#stroke)" stroke-width="3" stroke-linejoin="round" stroke-dasharray="2600" stroke-dashoffset="2600" style="filter:drop-shadow(0 0 5px rgba(255,43,214,.6))">
+          <animate attributeName="stroke-dashoffset" from="2600" to="0" dur="2.4s" fill="freeze"/>
+        </path>
+        <!-- pins -->
+        <g class="pin" data-i="1"><circle cx="30" cy="346" r="10" fill="#8b5cff"/><text x="30" y="350" text-anchor="middle">1</text></g>
+        <g class="pin" data-i="4"><circle cx="340" cy="250" r="10" fill="#ff2bd6"/><text x="340" y="254" text-anchor="middle">4</text></g>
+        <g class="pin" data-i="5"><circle cx="440" cy="70" r="10" fill="#ffd23d"/><text x="440" y="74" text-anchor="middle">5</text></g>
+        <g class="pin" data-i="7"><circle cx="470" cy="330" r="10" fill="#ff4060"/><text x="470" y="334" text-anchor="middle">7</text></g>
+        <g class="pin" data-i="9"><circle cx="620" cy="332" r="10" fill="#8b5cff"/><text x="620" y="336" text-anchor="middle">9</text></g>
+        <g class="pin" data-i="11"><circle cx="700" cy="335" r="10" fill="#c6ff3d"/><text x="700" y="339" text-anchor="middle">11</text></g>
+        <g class="pin" data-i="13"><circle cx="745" cy="205" r="10" fill="#00e9ff"/><text x="745" y="209" text-anchor="middle">13</text></g>
+        <g class="pin" data-i="14"><circle cx="970" cy="322" r="10" fill="#c6ff3d"/><text x="970" y="326" text-anchor="middle">14</text></g>
+      </svg>
+      <div class="tip" id="tip"><b>Tap a numbered marker</b> to jump to that chapter of the saga below. The peak (5) is the $0.0337 all-time high; the cliff right after it (7) is the ~99% collapse.</div>
+    </div>
+  </div>
+</section>
+
+<section id="saga" style="padding-top:30px">
+  <div class="wrap">
+    <div class="label reveal">The dispatches</div>
+    <h2 class="reveal">The full saga — <em>documented</em>, reported, claimed and <span class="r">unproven</span></h2>
+    <p class="lede reveal">This is the story as PulseChain tells it: real on-chain events, news-reported developments, viral tweet-threads, and theories that may never be proven. Every entry is tagged so you always know which is which. Allegations against people or wallets are <b style="color:#fff">claims, not verdicts.</b></p>
+    <div class="legendbar reveal">
+      <span class="tt doc">Documented</span><span class="tt rep">Reported</span><span class="tt claim">Community claim</span><span class="tt theory">Theory · unverified</span>
+    </div>
+
+    <div class="saga">
+      <div class="disp reveal" id="e1">
+        <span class="num">01</span><span class="date">MAY 2023</span>
+        <h3>Genesis from zero <span class="tt doc">Documented</span></h3>
+        <p>PulseChain forks Ethereum's entire state. MakerDAO's DAI is copied as <b>pDAI</b> at the exact same address — but none of Maker's live peg machinery works on the new chain. It opens at essentially $0. The blank canvas the whole saga is painted on.</p>
+      </div>
+      <div class="disp rep reveal" id="e2">
+        <span class="num">02</span><span class="date">JUN–JUL 2023</span>
+        <h3>The inflation flaw — pDAI gets minted <span class="tt rep">Reported</span></h3>
+        <p>With oracles mispriced and the liquidation engine effectively blind, pDAI can be minted in ways DAI never could on Ethereum. Community analysts pin it on an oracle reading one asset as another; it's a big reason on-chain supply later balloons toward <b>44 billion</b> — far beyond any normal DAI snapshot. The exact mechanism is still debated.</p>
+      </div>
+      <div class="disp claim reveal" id="e3">
+        <span class="num">03</span><span class="date">2023</span>
+        <h3>The "Vietnamese kid" & the forked Maker takeover <span class="tt claim">Community claim</span></h3>
+        <p>Community lore credits an pseudonymous developer — the so-called "Vietnamese kid" — with the earliest moves to seize the forked Maker governance, draining vaults and rerouting control through a chain of wallets. <b>Attributed in threads, not independently confirmed</b>; treat the persona and the intent as claim, not fact.</p>
+      </div>
+      <div class="disp doc reveal" id="e4">
+        <span class="num">04</span><span class="date">2023–2024</span>
+        <h3>The believers arrive — pDAI rips toward its high <span class="tt doc">Documented</span></h3>
+        <p>Grassroots research catches fire. No team, no marketing — just relentless on-chain forensics and conviction. Demand turns into a climb that carries pDAI off the floor toward its peak. The "pegging-for-dummies"-style explainers and DcentraliseMe-type videos spread the thesis far and wide.</p>
+      </div>
+      <div class="disp doc reveal" id="e5">
+        <span class="num">05</span><span class="date">PEAK</span>
+        <h3>All-time high: $0.0337 <span class="tt doc">Documented</span></h3>
+        <p>pDAI prints an all-time high around <b>$0.0337</b> — a roughly 17× run that put a "worthless" fork firmly on the map and proved the demand was real. The top of the mountain… right before the floor falls out.</p>
+      </div>
+      <div class="disp rep reveal" id="e6">
+        <span class="num">06</span><span class="date">2024–2025</span>
+        <h3>Richard FUDs pDAI — the "exploit" claims <span class="tt rep">Reported</span></h3>
+        <p>Founder Richard Heart publicly casts doubt on pDAI, attributing its troubles to an alleged <b>exploit inside the MakerDAO system</b> governing it, and distances himself from the token. The community counts a stretch of roughly <b>33 days</b> of relentless founder skepticism. The specifics of the claimed exploit were never clearly substantiated.</p>
+      </div>
+      <div class="disp rep reveal" id="e7">
+        <span class="num">07</span><span class="date">THE CRASH</span>
+        <h3>Cattie's "spell," a 44B mint, an ESM — and a 99% drop <span class="tt rep">Reported</span></h3>
+        <p>Cattie, a member of the XUSD team, takes over the forked Maker governance — community lore says she set out to "save" Maker with a governance <b>spell</b>. In the events that follow, an emergency shutdown (<b>ESM</b>) is triggered rather than a rescue, the system carries a ~44B pDAI footprint, and pDAI's price <b>collapses ~99% from its highs</b>. The single most violent chapter of the saga.</p>
+      </div>
+      <div class="disp claim reveal" id="e8">
+        <span class="num">08</span><span class="date">2024–2026</span>
+        <h3>NineIron's "takeover" — Compound, Maker & a hidden L2 <span class="tt claim">Community claim</span></h3>
+        <p>The @NineIronCapital threads become the saga's loudest voice — claiming a coordinated, pre-planned operation: a pioneer wallet (ending <b>5996</b>) seizing Compound governance via a Timelock, <b>71,569 pCOMP</b> routed through the now-infamous <b>86FF</b> wallet, MakerDAO as the "final piece," and a dormant <b>Arbitrum-style L2 taken over and upgraded</b>. Riveting, specific — and an interpretation of on-chain breadcrumbs by a financially interested party. <b>Read as claim.</b></p>
+      </div>
+      <div class="disp doc reveal" id="e9">
+        <span class="num">09</span><span class="date">2024–2025</span>
+        <h3>Community forks Maker's front-end & votes to peg <span class="tt doc">Documented</span></h3>
+        <p>A working <b>PulseMaker governance portal</b> appears — a MakerDAO fork with real executive votes ("onboard WPLS, adjust the DAI Savings Rate," etc.). The community literally casts on-chain votes in an attempt to steer pDAI back to the dollar. The repeg stops being talk and starts being governance.</p>
+      </div>
+      <div class="disp doc reveal" id="e10">
+        <span class="num">10</span><span class="date">2025</span>
+        <h3>LibertySwap launches <span class="tt doc">Documented</span></h3>
+        <p>LibertySwap goes live as a privacy-focused, intent-based cross-chain DEX for PulseChain (Railgun-powered, gasless routes). It becomes a core venue for pDAI and a banner project for the "sovereign private DeFi" wing of the movement.</p>
+      </div>
+      <div class="disp doc reveal" id="e11">
+        <span class="num">11</span><span class="date">AUG 27, 2025</span>
+        <h3>The BetterBank exploit <span class="tt doc">Documented</span></h3>
+        <p>PulseChain lender <b>BetterBank</b> is drained for ~$5M via a reward-minting/fake-liquidity flaw that an audit had flagged and the team downgraded. Plot twist: the attacker <b>returns 550M pDAI (~$2.7M)</b> after on-chain negotiation, bridging the rest out through Tornado Cash. A real hack, real returned funds, real receipts.</p>
+      </div>
+      <div class="disp doc reveal" id="e12">
+        <span class="num">12</span><span class="date">AUG 23, 2025</span>
+        <h3>The "Trump wallet," a 369 post & a $369M Bitfinex transfer <span class="tt doc">Transfer: documented</span> <span class="tt theory">Signal: theory</span></h3>
+        <p>On <b>Aug 23, 2025, 10:06 UTC</b>, a confirmed Ethereum transaction (<code style="font-family:'Space Mono';color:var(--cyan)">0x751b…bc36</code>, block 23,203,083, status Success) moved <b>77,735.8 ETH into Bitfinex's hot wallet</b> — roughly <b>$369M</b> at that day's ETH price (Etherscan shows a lower figure today because it reprices the ETH live). That transfer is <b>real and on-chain.</b> A pDAI community member who goes by the handle <b>"Trump wallet"</b> — a self-chosen nickname, no connection to the politician — flagged <b>369</b> around that date, and the community reads the line-up (369 · Aug 23 · ≈$369M) as a deliberate signal. <b>The money moving is verified; the intent behind it is the community's read</b> — a transfer proves funds moved, not why someone posted about it, and this view doesn't show the sender.</p>
+      </div>
+      <div class="disp theory reveal" id="e13">
+        <span class="num">13</span><span class="date">CONTESTED</span>
+        <h3>The $1 blip & the secret L2's Omni bridge <span class="tt theory">Theory · unverified</span></h3>
+        <p>Two of the spiciest threads: that pDAI briefly flashed <b>$1 on a Coinbase price feed</b> (a glimpse of the destination, or a tracker glitch), and that a researcher ("daredevil") found the hidden L2 carries an <b>Omni bridge</b> — the supposed plumbing for a real-dollar entry. Tantalising, unconfirmed, and exactly the kind of thread that keeps the saga alive.</p>
+      </div>
+      <div class="disp claim reveal" id="e14">
+        <span class="num">14</span><span class="date">2026 · now</span>
+        <h3>The OA goes all-in, and the climb continues <span class="tt claim">Community claim</span></h3>
+        <p>The community watches the <b>Origin Address stake its entire HEX</b> — read by believers as the ultimate conviction signal — while the thesis points to a mid-2026 repeg window. pDAI trades around <b>$0.00196</b> today: base camp, with the summit still at $1. <b>The ending is unwritten.</b></p>
+      </div>
+    </div>
+
+    <div class="disc reveal">
+      <h4>Read the fine print, anon</h4>
+      <p>This page tells pDAI's story partly in the voice of its community. Tags mark what's documented vs. reported vs. claimed vs. unverified theory — and the "repeg to $1 / best stablecoin" framing is the community's conviction and goal, not a prediction, guarantee, or financial advice. Allegations about specific people or wallets are unproven claims. The reality today: pDAI trades near $0.00196, ~94% below its all-time high and far below the dollar it targets, with a depeg that has persisted for years; it's a highly speculative asset tied to an unusual legal history. Every figure is a moving snapshot — verify on a live explorer, and never risk more than you can afford to lose.</p>
+    </div>
+  </div>
+</section>
+
+<section id="summit">
+  <div class="wrap">
+    <div class="summit-cta reveal">
+      <div class="big">From <b>$0.00</b> · through the <b>99% crash</b> · aimed at <b>$1.00</b>.</div>
+      <p>Exploits, courtrooms, spells and tweet-wars couldn't end it. The chain keeps a perfect record — and the community keeps writing the next chapter.</p>
+      <div class="rally">Born at zero · forged in chaos · climbing to one dollar</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fmark">p<b>DAI</b>·SAGA</div>
+    <p>The chain tells the story. The community writes the ending.</p>
+    <p class="srcs">Documented items sourced from public reporting & on-chain data: BetterBank exploit (Securelist, Halborn, QuillAudits), LibertySwap (project docs), PulseMaker governance portal, Cattie/Maker-governance developments (OKX Learn, CoinCodex), and price/supply metrics (CoinGecko, Coinbase, GoPulse, PulseChain explorers — price ≈ $0.00196, ATH ≈ $0.0337, supply ≈ 44.4B, ~562K holders, ~186M burned). Claims attributed to @NineIronCapital and community threads are labelled as such. Theory-tagged items are unverified community interpretation. Figures are snapshots and will move.</p>
+  </div>
+</footer>
+
+<script>
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  const tips={
+    1:["doc","01 · Genesis from zero","PulseChain forks Ethereum; pDAI is copied at the real DAI address and opens near $0."],
+    4:["doc","04 · The believers arrive","Grassroots research drives pDAI off the floor toward its all-time high."],
+    5:["doc","05 · All-time high $0.0337","Roughly a 17× run — the top of the mountain, right before the crash."],
+    7:["rep","07 · The 99% crash","Cattie's governance takeover, a 44B footprint and an ESM — pDAI collapses ~99% from its highs."],
+    9:["doc","09 · Community votes to peg","A forked PulseMaker portal casts real on-chain governance votes toward the dollar."],
+    11:["doc","11 · BetterBank exploit","~$5M drained Aug 27 2025; the attacker returns 550M pDAI via on-chain negotiation."],
+    13:["theory","13 · $1 blip & secret L2","Unverified: a $1 Coinbase blip and an Omni bridge on a hidden L2."],
+    14:["lime","14 · The climb continues","Origin Address stakes its HEX; thesis eyes mid-2026. Today ≈ $0.00196."]
+  };
+  const tip=document.getElementById('tip');
+  document.querySelectorAll('.pin').forEach(p=>{
+    p.addEventListener('click',()=>{
+      document.querySelectorAll('.pin').forEach(x=>x.classList.remove('active'));
+      p.classList.add('active');
+      const i=p.dataset.i, t=tips[i];
+      if(t){tip.innerHTML='<span class="tt '+t[0]+'">'+(t[0]==='doc'?'Documented':t[0]==='rep'?'Reported':t[0]==='theory'?'Theory':'Now')+'</span><b>'+t[1]+'</b> — '+t[2];}
+      const target=document.getElementById('e'+i);
+      if(target){target.scrollIntoView({behavior:'smooth',block:'center'});target.classList.remove('flash');void target.offsetWidth;target.classList.add('flash');}
+    });
+  });
+</script>
+</body>
+</html>
